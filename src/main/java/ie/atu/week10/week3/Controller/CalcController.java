@@ -28,5 +28,14 @@ public class CalcController {
         int result =  calculatorService.divide(a, b);
         return ResponseEntity.ok(result);
     }
-    @GetMapping()
+    @GetMapping("multiply")
+    public ResponseEntity<?> multiply(@RequestParam int a, @RequestParam int b) {
+    int result = calculatorService.mul(a, b);
+    return ResponseEntity.ok(result);
+    }
+    @GetMapping("/sub")
+    public ResponseEntity<?> sub(@RequestParam int a, @RequestParam int b) {
+        int result = calculatorService.sub(a, b);
+        return ResponseEntity.ok(result);
+    }
 }
