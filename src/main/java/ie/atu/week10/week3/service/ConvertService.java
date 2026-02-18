@@ -6,20 +6,40 @@ import java.util.Locale;
 
 @Service
 public class ConvertService {
-    public double Convert(int a, String b){
-        switch (b.toLowerCase()){
+    public double Convert(int Amount, String Currency){
+        switch (Currency.toLowerCase()){
             case "usd":
-                return a * 1.18;
+                return Amount * 1.18;
             case "eur":
-                return a;
+                return Amount;
             case "gbp":
-                return a * 0.87;
+                return Amount * 0.87;
             case "jpy":
-                return a * 181.97;
+                return Amount * 181.97;
             case "nzd":
-                return a * 1.97;
+                return Amount * 1.97;
             case "zar":
-                return a * 18.98;
+                return Amount * 18.98;
+            default:
+                return 0;
+        }
+    }
+    public double Distance(int DisAmount, String Distance){
+        switch (Distance.toLowerCase()){
+            case "km":
+                return DisAmount;
+            case "mile":
+                return DisAmount * 0.60;
+            case "yd":
+                return DisAmount * 1093.61;
+            case "meter":
+                return DisAmount * 1000;
+            case "feet":
+                return DisAmount * 3280.84;
+            case "inch":
+                return DisAmount * 39370.08;
+            case "cm":
+                return DisAmount * 100000;
             default:
                 return 0;
         }

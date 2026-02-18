@@ -8,34 +8,34 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/calc")
+@RequestMapping("/Calc")
 public class CalcController {
     private final CalculatorService calculatorService;
 
     public CalcController(CalculatorService calculatorService) {
         this.calculatorService = calculatorService;
     }
-    @GetMapping("/add")
-    public ResponseEntity<Integer> add(@RequestParam int a, @RequestParam int b) {
-        int result =  calculatorService.add(a, b);
-        return ResponseEntity.ok(result);
-    }
-    @GetMapping("/divide")
-    public ResponseEntity<?> divide(@RequestParam int a, @RequestParam int b) {
+    @GetMapping("/Divide")
+    public ResponseEntity<?> Divide(@RequestParam int a, @RequestParam int b) {
         if(b == 0){
             return ResponseEntity.badRequest().body("Division by zero is not allowed");
         }
-        int result =  calculatorService.divide(a, b);
+        int result =  calculatorService.Divide(a, b);
         return ResponseEntity.ok(result);
     }
-    @GetMapping("multiply")
-    public ResponseEntity<?> multiply(@RequestParam int a, @RequestParam int b) {
-    int result = calculatorService.mul(a, b);
+    @GetMapping("Multiply")
+    public ResponseEntity<?> Multiply(@RequestParam int a, @RequestParam int b) {
+    int result = calculatorService.Multiply(a, b);
     return ResponseEntity.ok(result);
     }
-    @GetMapping("/sub")
-    public ResponseEntity<?> sub(@RequestParam int a, @RequestParam int b) {
-        int result = calculatorService.sub(a, b);
+    @GetMapping("/Subtraction")
+    public ResponseEntity<?> Subtraction(@RequestParam int a, @RequestParam int b) {
+        int result = calculatorService.Subtraction(a, b);
+        return ResponseEntity.ok(result);
+    }
+    @GetMapping("/Addition")
+    public ResponseEntity<Integer> Addition(@RequestParam int a, @RequestParam int b) {
+        int result =  calculatorService.Addition(a, b);
         return ResponseEntity.ok(result);
     }
 }

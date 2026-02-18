@@ -4,16 +4,16 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class CalculatorService {
-    public int add(int a, int b) {
+    public int Addition(int a, int b) {
         return a + b;
     }
-    public int sub(int a, int b) {
+    public int Subtraction(int a, int b) {
         return a - b;
     }
-    public int mul(int a, int b) {
+    public int Multiply(int a, int b) {
         return a * b;
     }
-    public int divide(int a, int b) {
+    public int Divide(int a, int b) {
         return a / b;
     }
 }
